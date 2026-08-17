@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-md-8">
+        <h1 class="fw-extrabold display-5 mb-2">Welcome, <span class="brand-glow">{{ username }}</span></h1>
+        <p class="text-secondary fs-5">Next-Generation AI Intelligence Hub (Role: {{ role.capitalize() }})</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- AI Chatbot  -->
+    <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="rounded-4 p-3 bg-info bg-opacity-10 d-inline-block text-info mb-3">
+                    <i class="fa-solid fa-brain fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">AI Assistant</h3>
+                <p class="text-secondary small">24/7 instant academic doubt solver powered by Gemini AI.</p>
+            </div>
+            <a href="/chatbot" class="btn btn-gradient-primary w-100 mt-4">Ask Doubts <i
+                    class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Notes Summarizer Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="rounded-4 p-3 bg-primary bg-opacity-10 d-inline-block text-primary mb-3">
+                    <i class="fa-solid fa-wand-magic-sparkles fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">Notes Generator</h3>
+                <p class="text-secondary small">Summarize raw transcripts or lecture PDFs instantly.</p>
+            </div>
+            <a href="/notes" class="btn btn-gradient-primary w-100 mt-4">Generate Notes <i
+                    class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Face Attendance Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="rounded-4 p-3 bg-warning bg-opacity-10 d-inline-block text-warning mb-3">
+                    <i class="fa-solid fa-user-viewfinder fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">AI Face ID</h3>
+                <p class="text-secondary small">Contactless Computer Vision biometric attendance.</p>
+            </div>
+            <a href="/attendance" class="btn btn-gradient-primary w-100 mt-4">Check In <i
+                    class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Notice Board Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="rounded-4 p-3 bg-danger bg-opacity-10 d-inline-block text-danger mb-3">
+                    <i class="fa-solid fa-bullhorn fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">Notices</h3>
+                <p class="text-secondary small">Centralized digital announcement dashboard.</p>
+            </div>
+            <a href="/notices" class="btn btn-gradient-primary w-100 mt-4">View Notices <i
+                    class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</div>
+{% endblock %}

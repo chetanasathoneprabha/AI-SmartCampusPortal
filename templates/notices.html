@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show mb-4"
+            role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- 1. ADMIN SECTION: Post Notice  -->
+        {% if session.get('role') == 'admin' %}
+        <div class="glass-card p-4 mb-4">
+            <h3 class="fw-bold mb-3">
+                <i class="fa-solid fa-bullhorn text-warning me-2"></i> Publish New Notice
+            </h3>
+
+            <form method="POST">
+                <input type="hidden" name="action" value="publish_notice">
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Notice Title</label>
+                    <input type="text" name="title" required class="form-control glass-input text-white"
+                        placeholder="Enter notice title...">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Notice Content</label>
+                    <textarea name="content" rows="4" required class="form-control glass-input text-white"
+                        placeholder="Enter notice description..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Publish Notice
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- 2. STUDENT / USER SECTION: Notice Summarizer -->
+        <div class="glass-card p-4 mb-4">
+            <h3 class="fw-bold mb-3">
+                <i class="fa-solid fa-wand-magic-sparkles text-info me-2"></i> Notice Summarizer
+            </h3>
+
+            <form method="POST" onsubmit="showLoading()">
+                <input type="hidden" name="action" value="summarize_notice">
+
+                <div class="mb-3">
+                    <label class="form-label text-white fw-semibold">Paste long college notice here...</label>
+                    <textarea name="notice" rows="5" required class="form-control glass-input text-white"
+                        placeholder="Paste text or notice content here to summarize..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-bolt me-1"></i> Summarize Notice
+                </button>
+            </form>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="d-none mt-3 text-center">
+                <p class="text-primary small mb-0"><i class="fa-solid fa-spinner fa-spin me-1"></i> Summarizing notice,
+                    please wait...</p>
+            </div>
+        </div>
+
+        <!-- Summary Output Section -->
+        {% if summary %}
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-secondary pb-3 mb-3">
+                <h5 class="text-primary mb-0"><i class="fa-solid fa-sparkles me-2"></i> Summary Result</h5>
+                <button
+                    onclick="navigator.clipboard.writeText(document.getElementById('summaryContent').innerText); alert('Copied!');"
+                    class="btn btn-sm btn-secondary">
+                    <i class="fa-solid fa-copy me-1"></i> Copy
+                </button>
+            </div>
+            <div id="summaryContent" class="p-3 bg-dark rounded-3 text-light"
+                style="white-space: pre-wrap; max-height: 384px; overflow-y: auto;">
+                {{ summary }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 3. ALL NOTICES BOARD -->
+        <div class="glass-card p-4">
+            <h3 class="fw-bold mb-3 text-white">
+                <i class="fa-solid fa-rectangle-list text-success me-2"></i> Notice Board
+            </h3>
+
+            {% if notices %}
+            <div class="space-y-3">
+                {% for notice in notices %}
+                <div class="p-3 mb-3 bg-dark rounded-3 border border-secondary">
+                    <h5 class="text-warning fw-bold mb-1">{{ notice['title'] }}</h5>
+                    <p class="text-muted small mb-2">
+                        <i class="fa-solid fa-user me-1"></i> Posted by: {{ notice['posted_by'] }} |
+                        <i class="fa-solid fa-clock me-1"></i> {{ notice['date'] }}
+                    </p>
+                    <p class="text-light mb-0" style="white-space: pre-wrap;">{{ notice['content'] }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-3 mb-0">No notices available right now.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function showLoading() {
+        document.getElementById('loadingIndicator').classList.remove('d-none');
+    }
+</script>
+{% endblock %}

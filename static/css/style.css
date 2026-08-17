@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #f6f8fc;
+    --card-bg: #ffffff;
+    --card-hover: #ffffff;
+    --border-glow: #e5e7eb;
+
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --accent-cyan: #06b6d4;
+
+    --text-primary: #172033;
+    --text-muted: #64748b;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    background: #f6f8fc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-custom {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    min-height: 80px;
+}
+
+/* Navbar brand */
+
+.navbar-brand {
+    font-weight: 800 !important;
+}
+
+/* AI Powered Smart Campus Portal */
+
+.brand-glow {
+    background: linear-gradient(90deg,
+            #06b6d4,
+            #6366f1,
+            #c026d3) !important;
+
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+
+    font-weight: 800 !important;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+/* Navbar normal links */
+
+.navbar-custom .nav-link {
+    color: #172033 !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #6366f1 !important;
+}
+
+/* Back arrow */
+
+.navbar-custom .text-white {
+    color: #172033 !important;
+}
+
+/* Bootstrap hamburger */
+
+.navbar-toggler {
+    color: #172033 !important;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0);
+}
+
+/* =========================
+   MENU BUTTON
+========================= */
+
+.menu-toggle {
+    background: transparent;
+    border: none;
+    color: #172033 !important;
+    font-size: 25px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: #6366f1 !important;
+    transform: scale(1.1);
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card {
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.08);
+
+    transition: all 0.35s ease;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+/* Top gradient line */
+
+.glass-card::after {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(90deg,
+            #06b6d4,
+            #6366f1,
+            #ec4899);
+
+    opacity: 0;
+
+    transition: 0.3s;
+}
+
+/* Hover */
+
+.glass-card:hover {
+    transform: translateY(-6px);
+
+    background: #ffffff;
+
+    border-color: rgba(99, 102, 241, 0.25);
+
+    box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.glass-card:hover::after {
+    opacity: 1;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.glass-card h1,
+.glass-card h2,
+.glass-card h3,
+.glass-card h4,
+.glass-card h5,
+.glass-card h6 {
+    color: #172033;
+}
+
+/* =========================
+   PARAGRAPH
+========================= */
+
+.glass-card p {
+    color: #64748b;
+}
+
+/* =========================
+   GRADIENT BUTTON
+========================= */
+
+.btn-gradient-primary {
+    background: linear-gradient(135deg,
+            #6366f1,
+            #a855f7,
+            #ec4899);
+
+    background-size: 200% 200%;
+
+    border: none;
+
+    color: white !important;
+
+    font-weight: 700;
+
+    border-radius: 12px;
+
+    padding: 12px 28px;
+
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-primary:hover {
+    background-position: right center;
+
+    box-shadow:
+        0 8px 25px rgba(168, 85, 247, 0.35);
+
+    transform: translateY(-2px);
+}
+
+/* =========================
+   GLASS INPUT
+========================= */
+
+.glass-input {
+    background: #ffffff !important;
+
+    border: 1px solid #dbe1ea !important;
+
+    color: #172033 !important;
+
+    border-radius: 12px;
+
+    padding: 12px 16px;
+}
+
+.glass-input:focus {
+    background: #ffffff !important;
+
+    border-color: var(--accent-purple) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.12) !important;
+}
+
+.glass-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-glass {
+    color: #172033;
+}
+
+.table-glass th,
+.table-glass td {
+    border-color: #e5e7eb;
+
+    background: transparent;
+
+    color: #172033;
+
+    padding: 16px;
+}
+
+.table {
+    --bs-table-bg: transparent;
+}
+
+.table thead th {
+    color: #64748b;
+
+    font-weight: 700;
+}
+
+.table tbody td {
+    color: #172033;
+}
+
+/* =========================
+   SECONDARY TEXT
+========================= */
+
+.text-secondary {
+    color: #64748b !important;
+}
+
+/* =========================
+   SIDE MENU
+========================= */
+
+.side-menu {
+    background: #ffffff;
+
+    width: 310px !important;
+
+    border-left: 1px solid #e5e7eb;
+
+    box-shadow:
+        -10px 0 30px rgba(15, 23, 42, 0.08);
+}
+
+.side-menu .offcanvas-title {
+    color: #172033;
+}
+
+/* =========================
+   MENU ITEMS
+========================= */
+
+.menu-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #334155;
+
+    text-decoration: none;
+
+    padding: 14px 16px;
+
+    margin-bottom: 8px;
+
+    border-radius: 12px;
+
+    transition: all 0.25s ease;
+}
+
+.menu-item i {
+    width: 22px;
+
+    text-align: center;
+
+    font-size: 17px;
+}
+
+.menu-item:hover {
+    background: #f1f5f9;
+
+    color: #6366f1;
+
+    transform: translateX(-3px);
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-item {
+    color: #dc3545;
+}
+
+.logout-item:hover {
+    background: #fff1f2;
+
+    color: #dc3545;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.side-menu hr {
+    border-color: #e5e7eb;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 576px) {
+
+    .side-menu {
+        width: 280px !important;
+    }
+
+    .navbar-brand {
+        font-size: 14px;
+    }
+
+    .menu-toggle {
+        font-size: 22px;
+    }
+}

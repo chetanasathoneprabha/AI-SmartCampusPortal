@@ -1,0 +1,512 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="row mb-5 align-items-center">
+
+    <div class="col-md-8">
+
+        <h1 class="attendance-title">
+            <i class="fa-solid fa-chart-column"></i>
+            Attendance Dashboard
+        </h1>
+
+        <p class="text-secondary fs-5">
+            Monitor student attendance and attendance analytics.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STAT CARDS -->
+
+<div class="row g-4 mb-5">
+
+    <!-- Total Students -->
+
+    <div class="col-md-3">
+
+        <div class="glass-card p-4 h-100">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <p class="text-secondary mb-1">
+                        Total Students
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ total_students }}
+                    </h2>
+
+                </div>
+
+                <div class="text-info fs-2">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Present Today -->
+
+    <div class="col-md-3">
+
+        <div class="glass-card p-4 h-100">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <p class="text-secondary mb-1">
+                        Present Today
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ today_present }}
+                    </h2>
+
+                </div>
+
+                <div class="text-success fs-2">
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Records -->
+
+    <div class="col-md-3">
+
+        <div class="glass-card p-4 h-100">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <p class="text-secondary mb-1">
+                        Total Records
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ total_records }}
+                    </h2>
+
+                </div>
+
+                <div class="text-warning fs-2">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Average -->
+
+    <div class="col-md-3">
+
+        <div class="glass-card p-4 h-100">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <p class="text-secondary mb-1">
+                        Attendance Index
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ average_attendance }}%
+                    </h2>
+
+                </div>
+
+                <div class="text-primary fs-2">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH + DATE FILTER -->
+
+<div class="glass-card p-4 mb-5">
+
+    <h4 class="fw-bold mb-4">
+
+        <i class="fa-solid fa-filter me-2"></i>
+
+        Attendance Filters
+
+    </h4>
+
+
+    <form method="GET" action="{{ url_for('admin_attendance') }}">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- Search -->
+
+            <div class="col-md-5">
+
+                <label class="text-secondary mb-2">
+                    Search Student
+                </label>
+
+                <input type="text" name="search" class="form-control" placeholder="Enter username..."
+                    value="{{ search }}">
+
+            </div>
+
+
+            <!-- Date -->
+
+            <div class="col-md-4">
+
+                <label class="text-secondary mb-2">
+                    Select Date
+                </label>
+
+                <input type="date" name="date" class="form-control" value="{{ selected_date }}">
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="col-md-3">
+
+                <button type="submit" class="btn btn-gradient-primary w-100 mb-2">
+
+                    <i class="fa-solid fa-magnifying-glass me-1"></i>
+
+                    Search
+
+                </button>
+
+                <a href="{{ url_for('admin_attendance') }}" class="btn btn-outline-secondary w-100">
+
+                    Clear Filters
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- STUDENT ATTENDANCE -->
+
+<div class="glass-card p-4 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h3 class="fw-bold mb-1">
+
+                <i class="fa-solid fa-users-viewfinder me-2"></i>
+
+                Student Attendance
+
+            </h3>
+
+            <p class="text-secondary small mb-0">
+
+                Student-wise attendance records
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if student_stats %}
+
+    <div class="table-responsive">
+
+        <table class="table table-dark table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Student</th>
+
+                    <th>Present</th>
+
+                    <th>Attendance</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in student_stats %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+                    <td>
+
+                        <i class="fa-solid fa-user text-info me-2"></i>
+
+                        <strong>
+                            {{ student['username'] }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            {{ student['present_count'] }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if total_records > 0 %}
+
+                        {{ ((student['present_count'] / total_records) * 100)|round(1) }}%
+
+                        {% else %}
+
+                        0%
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if total_records > 0 and
+                        ((student['present_count'] / total_records) * 100) >= 75 %}
+
+                        <span class="badge bg-success">
+                            Good
+                        </span>
+
+                        {% elif total_records > 0 and
+                        ((student['present_count'] / total_records) * 100) >= 65 %}
+
+                        <span class="badge bg-warning text-dark">
+                            Warning
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+                            Low
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center py-5">
+
+        <i class="fa-solid fa-users-slash fa-4x text-secondary mb-3"></i>
+
+        <h4 class="fw-bold">
+            No Students Found
+        </h4>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ATTENDANCE RECORDS -->
+
+<div class="glass-card p-4">
+
+    <h3 class="fw-bold mb-4">
+
+        <i class="fa-solid fa-list-check me-2"></i>
+
+        Attendance Records
+
+    </h3>
+
+
+    {% if records %}
+
+    <div class="table-responsive">
+
+        <table class="table table-dark table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Student</th>
+
+                    <th>Date</th>
+
+                    <th>Time</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+
+                        <i class="fa-solid fa-user text-info me-2"></i>
+
+                        <strong>
+                            {{ record['username'] }}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+
+                        <i class="fa-regular fa-calendar text-info me-2"></i>
+
+                        {{ record['date'].split(' ')[0] }}
+
+                    </td>
+
+
+                    <td>
+
+                        <i class="fa-regular fa-clock text-warning me-2"></i>
+
+                        {% if ' ' in record['date'] %}
+
+                        {{ record['date'].split(' ')[1] }}
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            <i class="fa-solid fa-check me-1"></i>
+
+                            Present
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center py-5">
+
+        <i class="fa-solid fa-calendar-xmark fa-4x text-secondary mb-3"></i>
+
+        <h4 class="fw-bold">
+            No Attendance Records
+        </h4>
+
+        <p class="text-secondary">
+            No attendance records found for the selected filters.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+{% endblock %}

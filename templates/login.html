@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    /* ================================
+       LOGIN PAGE
+    ================================= */
+
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+    }
+
+
+    /* Login Card */
+
+    .login-card {
+        background: #ffffff;
+
+        border: 1px solid #e2e8f0;
+
+        border-radius: 22px;
+
+        padding: 45px 40px;
+
+        width: 100%;
+        max-width: 430px;
+
+        box-shadow:
+            0 20px 50px rgba(15, 23, 42, 0.12);
+
+        transition: all 0.3s ease;
+    }
+
+
+    .login-card:hover {
+        box-shadow:
+            0 25px 60px rgba(15, 23, 42, 0.15);
+    }
+
+
+    /* Heading */
+
+    .login-card h2 {
+        color: #172033;
+
+        font-weight: 800;
+
+        margin-bottom: 8px;
+
+        font-size: 2rem;
+    }
+
+
+    /* Subtitle */
+
+    .login-card p {
+        color: #64748b;
+
+        font-size: 0.95rem;
+
+        margin-bottom: 30px;
+    }
+
+
+    /* Form Group */
+
+    .form-group {
+        margin-bottom: 20px;
+
+        text-align: left;
+    }
+
+
+    /* Labels */
+
+    .form-group label {
+        display: block;
+
+        color: #334155;
+
+        font-size: 0.9rem;
+
+        font-weight: 600;
+
+        margin-bottom: 8px;
+    }
+
+
+    /* Input */
+
+    .form-control-custom {
+        width: 100%;
+
+        padding: 13px 16px;
+
+        background: #ffffff;
+
+        border: 1px solid #cbd5e1;
+
+        border-radius: 11px;
+
+        color: #172033;
+
+        font-size: 1rem;
+
+        outline: none;
+
+        transition: all 0.3s ease;
+    }
+
+
+    /* Input Focus */
+
+    .form-control-custom:focus {
+        background: #ffffff;
+
+        border-color: #6366f1;
+
+        box-shadow:
+            0 0 0 3px rgba(99, 102, 241, 0.12);
+
+        color: #172033;
+    }
+
+
+    /* Placeholder */
+
+    .form-control-custom::placeholder {
+        color: #94a3b8;
+
+        opacity: 1;
+    }
+
+
+    /* Login Button */
+
+    .btn-login {
+        width: 100%;
+
+        padding: 13px;
+
+        background:
+            linear-gradient(135deg,
+                #6366f1 0%,
+                #a855f7 100%);
+
+        border: none;
+
+        border-radius: 11px;
+
+        color: #ffffff;
+
+        font-size: 1rem;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+
+        margin-top: 10px;
+    }
+
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 10px 25px rgba(99, 102, 241, 0.35);
+    }
+
+
+    /* Footer */
+
+    .login-footer {
+        margin-top: 25px;
+
+        color: #64748b;
+
+        font-size: 0.9rem;
+    }
+
+
+    .login-footer a {
+        color: #0ea5e9;
+
+        text-decoration: none;
+
+        font-weight: 700;
+    }
+
+
+    .login-footer a:hover {
+        text-decoration: underline;
+
+        color: #6366f1;
+    }
+
+
+    /* Flash Messages */
+
+    .flash-msg {
+        padding: 11px;
+
+        margin-bottom: 20px;
+
+        border-radius: 9px;
+
+        text-align: center;
+
+        color: white;
+
+        font-weight: 600;
+
+        font-size: 0.9rem;
+    }
+
+
+    .flash-success {
+        background-color: #22c55e;
+
+        border: 1px solid #16a34a;
+    }
+
+
+    .flash-danger {
+        background-color: #ef4444;
+
+        border: 1px solid #dc2626;
+    }
+
+
+    /* Mobile */
+
+    @media (max-width: 576px) {
+
+        .login-container {
+            padding: 20px 15px;
+        }
+
+        .login-card {
+            padding: 35px 25px;
+        }
+
+        .login-card h2 {
+            font-size: 1.7rem;
+        }
+
+    }
+</style>
+
+
+<div class="login-container">
+
+    <div class="login-card text-center">
+
+        <!-- Heading -->
+
+        <h2>
+            Welcome Back
+        </h2>
+
+        <p>
+            Login to AI Smart Campus
+        </p>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+        {% for category, message in messages %}
+
+        <div class="flash-msg flash-{{ category }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Login Form -->
+
+        <form action="/login" method="POST">
+
+            <!-- Username -->
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username / Roll Number
+                </label>
+
+                <input type="text" id="username" name="username" class="form-control-custom"
+                    placeholder="Enter your username" required>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password" id="password" name="password" class="form-control-custom"
+                    placeholder="Enter password" required>
+
+            </div>
+
+
+            <!-- Login Button -->
+
+            <button type="submit" class="btn-login">
+
+                Login Now &rarr;
+
+            </button>
+
+        </form>
+
+
+        <!-- Register -->
+
+        <div class="login-footer">
+
+            New here?
+
+            <a href="/register">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

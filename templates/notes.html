@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Main Card -->
+        <div class="glass-card p-4 mb-4">
+            <h3 class="fw-bold mb-3">
+                <i class="fa-solid fa-bolt text-warning me-2"></i> PDF Notes Generator
+            </h3>
+
+            <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+                <div class="mb-3">
+                    <label class="form-label text-muted small fw-semibold">Upload PDF File</label>
+                    <input type="file" name="pdf_file" accept=".pdf" required
+                        class="form-control glass-input text-white">
+                </div>
+
+                <button type="submit" class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-file-arrow-up me-1"></i> Generate Notes
+                </button>
+            </form>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="d-none mt-3 text-center">
+                <p class="text-primary small mb-0"><i class="fa-solid fa-spinner fa-spin me-1"></i> Generating notes,
+                    please wait...</p>
+            </div>
+        </div>
+
+        <!-- Output Section (Summary Result) -->
+        {% if summary %}
+        <div class="glass-card p-4">
+            <div class="d-flex align-items-center justify-content-between border-bottom border-secondary pb-3 mb-3">
+                <h5 class="text-primary mb-0"><i class="fa-solid fa-sparkles me-2"></i> Summary Result</h5>
+                <button
+                    onclick="navigator.clipboard.writeText(document.getElementById('notesContent').innerText); alert('Copied!');"
+                    class="btn btn-sm btn-secondary">
+                    <i class="fa-solid fa-copy me-1"></i> Copy
+                </button>
+            </div>
+            <div id="notesContent" class="p-3 bg-dark rounded-3 text-light"
+                style="white-space: pre-wrap; max-height: 384px; overflow-y: auto;">
+                {{ summary }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function showLoading() {
+        document.getElementById('loadingIndicator').classList.remove('d-none');
+    }
+</script>
+{% endblock %}

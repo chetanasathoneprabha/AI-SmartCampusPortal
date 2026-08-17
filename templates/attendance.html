@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="glass-card p-4 h-100">
+            <h3 class="fw-bold mb-3"><i class="fa-solid fa-camera text-warning me-2"></i> Face Attendance Check-in</h3>
+            <p class="text-secondary small mb-4">Uses OpenCV & Deep Learning models to scan and verify face
+                features[cite: 1].</p>
+
+            {% if message %}
+            <div class="alert alert-info glass-card border-0 text-white mb-4">
+                <i class="fa-solid fa-circle-info me-2"></i> {{ message }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="d-flex flex-column gap-3">
+                <button type="submit" name="action" value="register_face"
+                    class="btn btn-outline-warning p-3 text-start d-flex align-items-center gap-3 rounded-4">
+                    <i class="fa-solid fa-user-plus fa-2x"></i>
+                    <div>
+                        <div class="fw-bold">Register Face Profile</div>
+                        <div class="small text-muted">Snapshot & save feature vector[cite: 1]</div>
+                    </div>
+                </button>
+
+                <button type="submit" name="action" value="mark_attendance"
+                    class="btn btn-gradient-primary p-3 text-start d-flex align-items-center gap-3 rounded-4">
+                    <i class="fa-solid fa-circle-check fa-2x"></i>
+                    <div>
+                        <div class="fw-bold">Mark Attendance Now</div>
+                        <div class="small text-white-50">Match webcam feed & confirm[cite: 1]</div>
+                    </div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100">
+            <h3 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left text-info me-2"></i> Attendance Logs</h3>
+            <div class="table-responsive">
+                <table class="table table-glass align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Date & Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if records %}
+                        {% for r in records %}
+                        <tr>
+                            <td><span class="badge bg-primary bg-opacity-25 text-primary">#{{ r.id }}</span></td>
+                            <td class="fw-semibold">{{ r.username }}</td>
+                            <td class="text-secondary small">{{ r.date }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">No records found.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

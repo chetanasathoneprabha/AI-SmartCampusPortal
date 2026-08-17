@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card p-4 mb-4">
+            <h3 class="fw-bold mb-3"><i class="fa-solid fa-bot text-primary me-2"></i> AI Academic Assistant
+            </h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <textarea name="query" class="form-control glass-input" rows="3" required
+                        placeholder="Type your academic query here..."></textarea>
+                </div>
+                <button class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Submit Query
+                </button>
+            </form>
+        </div>
+
+        {% if response %}
+        <div class="glass-card p-4">
+            <h5 class="text-primary mb-3"><i class="fa-solid fa-sparkles me-2"></i> AI Response</h5>
+            <div class="p-3 bg-dark rounded-3" style="white-space: pre-wrap; color: #e2e8f0;">{{ response }}</div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

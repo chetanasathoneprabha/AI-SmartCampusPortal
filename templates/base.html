@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI- Powered Smart Campus Portal</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-dark navbar-custom sticky-top py-3">
+
+        <div class="container">
+
+            <!-- BRAND + BACK BUTTON -->
+
+            <div class="d-flex align-items-center">
+
+                {% if request.path != '/dashboard' and request.path != '/' and request.path != '/login' %}
+
+                <a href="/dashboard" class="text-white text-decoration-none fs-4 me-3 d-flex align-items-center"
+                    title="Back to Dashboard">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </a>
+
+                {% endif %}
+
+
+                <a class="navbar-brand brand-glow d-flex align-items-center gap-1 m-0" href="/dashboard">
+
+                    <i class="fa-solid fa-bolt-lightning text-warning"></i>
+
+                    AI- POWERED SMART CAMPUS PORTAL
+
+                </a>
+
+            </div>
+
+
+            <!-- ================= MENU ICON ================= -->
+
+            {% if session.username %}
+
+            <button class="menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu"
+                aria-controls="sideMenu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= SIDE MENU ================= -->
+
+    {% if session.username %}
+
+    <div class="offcanvas offcanvas-end side-menu" tabindex="-1" id="sideMenu" aria-labelledby="sideMenuLabel">
+
+
+        <!-- MENU HEADER -->
+
+        <div class="offcanvas-header">
+
+            <h5 class="offcanvas-title brand-glow" id="sideMenuLabel">
+
+                <i class="fa-solid fa-bolt-lightning text-warning me-2"></i>
+
+                AI- Powered Smart Campus Portal
+
+            </h5>
+
+
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas">
+
+            </button>
+
+        </div>
+
+
+        <!-- MENU BODY -->
+
+        <div class="offcanvas-body">
+
+            <div class="menu-items">
+
+
+                <!-- DASHBOARD -->
+
+                <a href="/dashboard" class="menu-item">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <!-- AI BOT -->
+
+                <a href="/chatbot" class="menu-item">
+
+                    <i class="fa-solid fa-robot text-info"></i>
+
+                    <span>AI Bot</span>
+
+                </a>
+
+
+                <!-- NOTES -->
+
+                <a href="/notes" class="menu-item">
+
+                    <i class="fa-solid fa-wand-magic-sparkles text-primary"></i>
+
+                    <span>Notes</span>
+
+                </a>
+
+
+                <!-- FACE ATTENDANCE -->
+
+                <a href="/attendance" class="menu-item">
+
+                    <i class="fa-solid fa-camera text-warning"></i>
+
+                    <span>Face ID Attendance</span>
+
+                </a>
+
+
+                <!-- NOTICES -->
+
+                <a href="/notices" class="menu-item">
+
+                    <i class="fa-solid fa-bullhorn text-danger"></i>
+
+                    <span>Notices</span>
+
+                </a>
+
+
+                <!-- ================= ADMIN ONLY ================= -->
+
+                {% if session.get('role') == 'admin' %}
+
+                <a href="{{ url_for('admin_attendance') }}" class="menu-item">
+
+                    <i class="fa-solid fa-chart-column text-success"></i>
+
+                    <span>Admin Attendance</span>
+
+                </a>
+
+                {% endif %}
+
+
+                <!-- DIVIDER -->
+
+                <hr>
+
+
+                <!-- LOGOUT -->
+
+                <a href="/logout" class="menu-item logout-item">
+
+                    <i class="fa-solid fa-power-off"></i>
+
+                    <span>Logout</span>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="container py-5">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+
+    <!-- ================= CUSTOM MENU CSS ================= -->
+
+    <style>
+        /* ================= MENU BUTTON ================= */
+
+        .menu-toggle {
+
+            background: transparent;
+
+            border: none;
+
+            color: white;
+
+            font-size: 25px;
+
+            padding: 8px 12px;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+        .menu-toggle:hover {
+
+            color: #0dcaf0;
+
+            transform: scale(1.1);
+
+        }
+
+
+        /* ================= SIDE MENU ================= */
+
+        .side-menu {
+
+            background: rgba(15, 23, 42, 0.97);
+
+            backdrop-filter: blur(20px);
+
+            -webkit-backdrop-filter: blur(20px);
+
+            width: 310px !important;
+
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+
+        }
+
+
+        /* ================= MENU ITEMS ================= */
+
+        .menu-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            padding: 14px 16px;
+
+            margin-bottom: 8px;
+
+            border-radius: 12px;
+
+            transition: all 0.3s ease;
+
+        }
+
+
+        .menu-item i {
+
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+        }
+
+
+        .menu-item:hover {
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            transform: translateX(-3px);
+
+        }
+
+
+        /* ================= LOGOUT ================= */
+
+        .logout-item {
+
+            color: #ff6b6b;
+
+        }
+
+
+        .logout-item:hover {
+
+            background: rgba(220, 53, 69, 0.12);
+
+            color: #ff6b6b;
+
+        }
+
+
+        /* ================= MENU DIVIDER ================= */
+
+        .side-menu hr {
+
+            border-color: rgba(255, 255, 255, 0.1);
+
+            margin: 20px 0;
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 576px) {
+
+            .side-menu {
+
+                width: 280px !important;
+
+            }
+
+            .navbar-brand {
+
+                font-size: 14px;
+
+            }
+
+            .menu-toggle {
+
+                font-size: 22px;
+
+            }
+
+        }
+    </style>
+
+
+    <!-- ================= BOOTSTRAP JS ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+</body>
+
+</html>
